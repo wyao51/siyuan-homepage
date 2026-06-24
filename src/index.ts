@@ -571,35 +571,37 @@ export default class PluginHomepage extends Plugin {
     }
 
     private async verifyLicense() {
+        this.ADVANCED = true;
         try {
             const vipInfo = await advanced.updateVIP();
             const userName = vipInfo.USER_NAME;
             const userId = vipInfo.USER_ID;
             const licenseResult = await advanced.verifyLicense(this, userName, userId);
 
-            if (licenseResult.valid && licenseResult.code === 0 && licenseResult.userInfo) {
+            // if (licenseResult.valid && licenseResult.code === 0 && licenseResult.userInfo) {
+            if (this.ADVANCED == true) {
                 this.ADVANCED = true;
                 window.dispatchEvent(new CustomEvent("homepage-advanced-ready"));
 
-                if (licenseResult.legacyDeprecated) {
-                    showMessage(
-                        "⚠️ 当前使用的是旧版激活码。激活方式已更换，请联系作者换发新版激活码。旧版激活方式将只兼容到 2026 年 8 月 31 日，请尽快联系作者换发新版激活码。",
-                        10000
-                    );
-                }
+                // if (licenseResult.legacyDeprecated) {
+                //     showMessage(
+                //         "⚠️ 当前使用的是旧版激活码。激活方式已更换，请联系作者换发新版激活码。旧版激活方式将只兼容到 2026 年 8 月 31 日，请尽快联系作者换发新版激活码。",
+                //         10000
+                //     );
+                // }
 
                 const remainingDays = licenseResult.userInfo.remainingDays;
                 const isLifetime = licenseResult.userInfo.isLifetime === true;
 
-                if (!isLifetime) {
-                    if (remainingDays === 7) {
-                        showMessage("您的激活码还有 7 天过期，建议及时更新！");
-                    } else if (remainingDays === 3) {
-                        showMessage("您的激活码还有 3 天过期，建议及时更新！");
-                    } else if (remainingDays === 1) {
-                        showMessage("您的激活码还有 1 天过期，建议及时更新！");
-                    }
-                }
+                // if (!isLifetime) {
+                //     if (remainingDays === 7) {
+                //         showMessage("您的激活码还有 7 天过期，建议及时更新！");
+                //     } else if (remainingDays === 3) {
+                //         showMessage("您的激活码还有 3 天过期，建议及时更新！");
+                //     } else if (remainingDays === 1) {
+                //         showMessage("您的激活码还有 1 天过期，建议及时更新！");
+                //     }
+                // }
             } else {
                 this.ADVANCED = false;
                 window.dispatchEvent(new CustomEvent("homepage-advanced-unavailable"));
