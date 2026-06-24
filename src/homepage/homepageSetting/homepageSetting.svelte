@@ -219,7 +219,7 @@
     let ActivationCode: string = $state("");
     let activated: boolean = $state();
     let activationResult: any = $state();
-    let advancedEnabled = $state(false);
+    let advancedEnabled = $state(true);
 
     // 设备管理
     let currentDeviceInfo = $state<ReturnType<typeof getCurrentDeviceInfo> | null>(null);
